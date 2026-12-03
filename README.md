@@ -268,27 +268,6 @@ so it can never be mistaken for a record. Documented dates from Base Titanium ta
 precedence automatically: put them in `rehab_year`.
 
 ---
-
-## Data files
-
-| File | Role |
-| --- | --- |
-| `public/data/study_area.geojson` | analysis extent, ~29,300 ha |
-| `public/data/mining_lease.geojson` | Special Mining Lease outline, ~2,620 ha |
-| `public/data/zones.geojson` | the seven analysis zones (engine input **and** map layer) |
-| `public/data/water.geojson` | 14 water bodies, masked out of all statistics |
-| `public/data/tsf.geojson` | tailings storage facility, display only |
-| `public/data/meta.json` | engine output: years, method, palette, inferred rehab years, timestamp |
-| `public/data/stats.json` | engine output: one row per zone × year × index |
-| `public/data/scenes.json` | engine output: scene ids and dates per year |
-| `public/data/index_vectors/…` | engine output: classified vector index layers |
-| `data/gee_assets/*.zip` | shapefile originals, kept for reference |
-
-Boundary provenance is listed in the app's Methods drawer. The mining lease is
-"Base Titanium operations map (2024), digitised by the author".
-
----
-
 ## Attributions
 
 - **CARTO Positron** basemap — © CARTO, data © OpenStreetMap contributors

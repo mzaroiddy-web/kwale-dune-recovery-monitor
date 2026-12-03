@@ -4,8 +4,10 @@ Vegetation recovery at the Base Titanium mineral sands mine, Kwale, Kenya: dry-s
 NDVI and SAVI from Landsat, compared between mined/rehabilitated dune blocks and
 natural reference forests, 2000 onwards.
 
+**Live site:** https://mzaroiddy-web.github.io/kwale-dune-recovery-monitor/
+
 - Analysis engine: Google Earth Engine, run monthly by GitHub Actions.
-- Front end: Vite + TypeScript + Leaflet, no UI framework, deployed to Vercel.
+- Front end: Vite + TypeScript + Leaflet, no UI framework, deployed to GitHub Pages.
 - No server and no paid cloud services: the engine commits plain JSON, the site reads it.
 
 ---
@@ -25,7 +27,9 @@ engine/update_indices.py          Earth Engine: composites, zonal stats, scene l
    │  auth: Workload Identity Federation (no service-account key in the repo)
    │  commits any change under public/data
    ▼
-Vercel                                    rebuilds and redeploys on every push
+.github/workflows/pages.yml               builds the Vite site, deploys to Pages
+   │  also triggered by workflow_run of "Update indices", because a push made with
+   │  GITHUB_TOKEN does not fire push workflows
    ▼
 src/  StaticIndexService reads those JSON files; one store drives map, figures, tables
 ```
@@ -95,11 +99,15 @@ No secrets are needed:
 `EE_PROJECT` is the only place the project id is configured; neither the engine nor the
 workflow has a fallback.
 
-### Vercel
+### GitHub Pages
 
-Imported as a Hobby project with the Vite preset: build `npm run build`, output `dist`.
-Every push to `main` redeploys, including the monthly data commit. `vite.config.ts` sets
-`base: '/'` for this reason.
+Pages is enabled with **GitHub Actions** as the source, so `.github/workflows/pages.yml`
+builds and publishes the site. Every push to `main` redeploys, including the monthly
+data commit.
+
+Because a project site is served from the `/kwale-dune-recovery-monitor/` subpath,
+`vite.config.ts` sets `base: './'` and every fetch goes through `import.meta.env.BASE_URL`.
+Do not change that to `/` unless the site moves to its own domain.
 
 ---
 
